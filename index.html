@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Green Fog Blob with Parallax</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        /* Image container: vertical column in center */
+        #image {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            gap: 7rem;
+            /* base spacing */
+            pointer-events: none;
+        }
+
+        /* Images in vertical trail */
+        #image img {
+            width: 12rem;
+            height: 15rem;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            /* Add random overlap look */
+            margin-top: -9rem;
+        }
+
+        /* Add some organic randomness using nth-child */
+        #img1 {
+            transform: rotate(-4deg) translateX(-10px);
+            z-index: 2;
+        }
+
+        #img2 {
+            transform: rotate(3deg) translateX(15px);
+            z-index: 3;
+            margin-top: -3rem;
+        }
+
+        #img3 {
+            transform: rotate(20deg) translateX(-40px);
+            z-index: 4;
+        }
+
+        #img4 {
+            transform: rotate(2deg) translateX(10px);
+            z-index: 1;
+            margin-top: -2rem;
+        }
+
+        .text-1{
+            /* background: red; */
+            position: absolute;
+            top: 40%;
+            left: 2%;
+        }
+
+        .text-2 h1{
+            font-family: "Funnel Sans";
+            font-weight: 200;
+            font-size: 15rem;
+            letter-spacing: -1.5rem;
+        }
+        .text-2{
+            /* background: red; */
+            position: absolute;
+            top: 40%;
+            right: 2%;
+            letter-spacing: -1rem;
+            font-family: "Arimo";
+            background: linear-gradient(to bottom, #0d200d, #00ff1e); /* dark green → light green */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text; /* fallback for Firefox */
+            color: transparent; /* ensure gradient shows */
+        }
+
+
+        .text-1 h1{
+            font-family: "Funnel Sans";
+            font-weight: 200;
+            font-size: 15rem;
+            letter-spacing: -1.2rem;
+        }
+
+        .intro{
+            position: absolute;
+            font-family: sans-serif;
+            line-height: 15px;
+            margin-top: 15rem;
+            padding-left: 2rem;
+        }
+
+        video{
+            position: absolute;
+            top: 170%;
+            left: 35%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 510%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        nav{
+            position: absolute;
+            display: flex;
+            font-family: "Funnel Sans";
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0rem 2rem;
+        }
+
+        ul{
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            padding-right: 5rem;
+        }
+
+        
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/sheryjs/dist/Shery.css" />
+</head>
+
+<body>
+
+    <nav>
+        <div>
+            <h3>Aliens</h3>
+        </div>
+        <div>
+            <ul>
+                <li>home</li>
+                <li>why we are special</li>
+                <li>samples</li>
+                <li>book an appointment</li>
+            </ul>
+        </div>
+    </nav>
+    <!-- Image trail -->
+    <div id="image">
+        <img id="img1" src="./img/6b269c46ccec4a9d359175d34bfff978.jpg" alt="">
+        <img id="img2" src="./img/6f2a33d50e19e656c5d82288ec1b198c.jpg" alt="">
+        <img id="img3" src="./img/d2953ed9821f77cee650af7ea3c81390.jpg" alt="">
+        <img id="img4" src="./img/d71b4b2b1dc80746dd83b4d90404d7fd.jpg" alt="">
+    </div>
+
+    <div class="intro">
+        <p>India's most premium tatto studio & some random stuff</p>
+        <p>about us and how <span>aliens Tatto</span> is the one </p>
+        <p>which you should choose.</p>
+
+        <video autoplay muted loop src="./img/Comp 2.mp4"></video>
+    </div>
+
+    
+
+    <div class="text-1">
+        <h1>we're</h1>
+    </div>
+    <div class="text-2">
+        <h1>aliens*</h1>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.155.0/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/automat/controlkit.js@master/bin/controlKit.min.js"></script>
+    <script type="text/javascript" src="https://unpkg.com/sheryjs/dist/Shery.js"></script>
+
+    <script>
+        Shery.imageEffect("img", {
+            style: 6,
+
+        });
+
+    </script>
+
+    <!-- Vertex Shader -->
+    <script id="vert" type="x-shader/x-vertex">
+    void main() {
+      gl_Position = vec4(position, 1.0);
+    }
+  </script>
+
+    <!-- Fragment Shader -->
+    <script id="frag" type="x-shader/x-fragment">
+    precision highp float;
+
+    uniform float u_time;
+    uniform vec2  u_res;
+    uniform vec2  u_mouse;
+
+    vec3 mod289(vec3 x){return x - floor(x * (1.0/289.0)) * 289.0;}
+    vec2 mod289(vec2 x){return x - floor(x * (1.0/289.0)) * 289.0;}
+    vec3 permute(vec3 x){return mod289(((x*34.0)+1.0)*x);}
+    float snoise(vec2 v){
+      const vec4 C = vec4(0.211324865405187, 0.366025403784439,
+                         -0.577350269189626, 0.024390243902439);
+      vec2 i = floor(v + dot(v, C.yy));
+      vec2 x0 = v - i + dot(i, C.xx);
+      vec2 i1 = (x0.x > x0.y) ? vec2(1.0,0.0):vec2(0.0,1.0);
+      vec4 x12 = x0.xyxy + C.xxzz; x12.xy -= i1;
+      i = mod289(i);
+      vec3 p = permute(permute(i.y+vec3(0.0,i1.y,1.0))+i.x+vec3(0.0,i1.x,1.0));
+      vec3 m = max(0.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.0);
+      m = m*m; m = m*m;
+      vec3 x = 2.0*fract(p*C.w)-1.0;
+      vec3 h = abs(x)-0.5;
+      vec3 ox = floor(x+0.5);
+      vec3 a0 = x-ox;
+      m *= 1.79284291400159 - 0.85373472095314*(a0*a0+h*h);
+      vec3 g;
+      g.x = a0.x*x0.x+h.x*x0.y;
+      g.y = a0.y*x12.x+h.y*x12.y;
+      g.z = a0.z*x12.z+h.z*x12.w;
+      return 130.0*dot(m,g);
+    }
+
+    float fbm(vec2 p){
+      float f = 0.0, a = 0.5;
+      for(int i=0;i<5;i++){
+        f += a*snoise(p);
+        p *= 2.0;
+        a *= 0.5;
+      }
+      return f;
+    }
+
+    void main(){
+      vec2 uv = (gl_FragCoord.xy - 0.5*u_res) / u_res.y;
+      float t = u_time*0.05;
+
+      uv += u_mouse * 0.010;
+      uv.x *= 0.6;
+
+      float d = length(uv*vec2(1.1,1.0));
+      float edge = fbm(uv*3.0 + t);
+      float mask = smoothstep(0.55, 0.25, d + edge*0.25);
+
+      vec3 green = vec3(0.4, 0.9, 0.5);
+      float intensity = 0.8 + 0.5 * fbm(uv*2.5 + t*0.5);
+      vec3 color = green * intensity;
+
+      color = mix(color, vec3(1.0), 0.15 * (1.0 - d));
+
+      gl_FragColor = vec4(color, mask);
+    }
+  </script>
+
+    <!-- Three.js + Shader Logic -->
+    <script>
+        (() => {
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(innerWidth, innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            document.body.appendChild(renderer.domElement);
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.Camera();
+
+            const uniforms = {
+                u_time: { value: 0 },
+                u_res: { value: new THREE.Vector2(innerWidth, innerHeight) },
+                u_mouse: { value: new THREE.Vector2(0.0, 0.0) }
+            };
+
+            const mat = new THREE.ShaderMaterial({
+                uniforms,
+                vertexShader: document.getElementById("vert").textContent,
+                fragmentShader: document.getElementById("frag").textContent,
+                transparent: true
+            });
+
+            scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+
+            let start = performance.now();
+            function animate(now) {
+                uniforms.u_time.value = (now - start) * 0.001;
+                renderer.render(scene, camera);
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            addEventListener("resize", () => {
+                renderer.setSize(innerWidth, innerHeight);
+                uniforms.u_res.value.set(innerWidth, innerHeight);
+            });
+
+            document.addEventListener("mousemove", (e) => {
+                uniforms.u_mouse.value.x = (e.clientX / innerWidth - 0.5);
+                uniforms.u_mouse.value.y = -(e.clientY / innerHeight - 0.5);
+            });
+        })();
+    </script>
+<!-- Sharp Triangle Ribbons -->
+<canvas id="ribbonCanvas"></canvas>
+<script>
+const canvas = document.getElementById("ribbonCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+canvas.style.position = "absolute";
+canvas.style.top = 0;
+canvas.style.left = 0;
+canvas.style.zIndex = 5;
+canvas.style.pointerEvents = "none";
+
+let mouse = { x: canvas.width/2, y: canvas.height/2 };
+document.addEventListener("mousemove", e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+});
+
+class Ribbon {
+    constructor(x, y) {
+        this.points = [{x, y}];
+        this.maxPoints = 20;
+        this.width = Math.random() * 20 + 10;
+        this.color = `black`;
+    }
+
+    update(targetX, targetY) {
+        const last = this.points[this.points.length-1];
+        const dx = (targetX - last.x) * 0.15;
+        const dy = (targetY - last.y) * 0.15;
+        const newPoint = { x: last.x + dx, y: last.y + dy };
+        this.points.push(newPoint);
+        if(this.points.length > this.maxPoints) this.points.shift();
+    }
+
+    draw(ctx) {
+        if(this.points.length < 2) return;
+
+        ctx.beginPath();
+        for(let i=0; i<this.points.length-1; i++){
+            const p0 = this.points[i];
+            const p1 = this.points[i+1];
+
+            const angle = Math.atan2(p1.y - p0.y, p1.x - p0.x) + Math.PI/2;
+            const offset = this.width * (1 - i/this.points.length);
+
+            const x0 = p0.x + Math.cos(angle)*offset;
+            const y0 = p0.y + Math.sin(angle)*offset;
+            const x1 = p1.x + Math.cos(angle)*offset;
+            const y1 = p1.y + Math.sin(angle)*offset;
+
+            if(i===0) ctx.moveTo(x0, y0);
+            ctx.lineTo(x1, y1);
+        }
+
+        // Close the shape on the other side for a triangle look
+        for(let i=this.points.length-1; i>0; i--){
+            const p0 = this.points[i];
+            const p1 = this.points[i-1];
+
+            const angle = Math.atan2(p1.y - p0.y, p1.x - p0.x) - Math.PI/2;
+            const offset = this.width * (1 - i/this.points.length);
+
+            const x0 = p0.x + Math.cos(angle)*offset;
+            const y0 = p0.y + Math.sin(angle)*offset;
+            const x1 = p1.x + Math.cos(angle)*offset;
+            const y1 = p1.y + Math.sin(angle)*offset;
+
+            ctx.lineTo(x0, y0);
+        }
+
+        ctx.closePath();
+        ctx.fillStyle = this.color;
+        ctx.fill();
+    }
+}
+
+const ribbons = [];
+const maxRibbons = 20;
+for(let i=0; i<maxRibbons; i++){
+    ribbons.push(new Ribbon(mouse.x, mouse.y));
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ribbons.forEach(r => {
+        r.update(mouse.x, mouse.y);
+        r.draw(ctx);
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+
+</html>
